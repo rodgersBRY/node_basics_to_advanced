@@ -2,6 +2,8 @@ const http = require("http");
 const express = require("express");
 const path = require("path");
 
+require("dotenv").config();
+
 const app = express();
 
 const aboutPage = path.join(__dirname, "public", "about.html");
