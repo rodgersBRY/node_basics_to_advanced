@@ -2,18 +2,27 @@ const express = require("express");
 
 require("dotenv").config();
 
-const authorRoutes = require("./routes/author.route");
-const bookRoutes = require("./routes/book.route");
+const { addMessage, getMessages } = require("./db");
 
 const app = express();
 
-app.use("/authors", authorRoutes);
-app.use("/book", bookRoutes);
-app.get("/", (_, res) => res.send("hello world"));
+app.get("/", async (req, res) => {
+  const messages = getMessages();
+
+  res.status(200).send(messages);
+});
+
+app.use("/new", (req, res) => {
+  const { name, message } = req.body;
+
+  addMessage({ name, message, added: new Date() });
+
+  res.status(201).send(`Author ${name} created`);
+});
 
 app.use((err, req, res, next) => {
-    console.log(err);
-    
+  console.log(err);
+
   res.status(err.statusCode || 500).send(err.message);
 });
 

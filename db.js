@@ -1,10 +1,18 @@
-const authors = [
-  { id: 1, name: "Brian" },
-  { id: 2, name: "Debbie" },
+const messages = [
+  {
+    text: "Hi there!",
+    user: "Amando",
+    added: new Date(),
+  },
+  {
+    text: "Hello World!",
+    user: "Charles",
+    added: new Date(),
+  },
 ];
 
-const getAuthorById = (authorId) => {
-  return authors.find((author) => author.id == authorId);
-};
+const getMessages = () => messages;
 
-module.exports = { getAuthorById };
+const addMessage = (message) => messages.push(message);
+
+module.exports = { getMessages, addMessage };
