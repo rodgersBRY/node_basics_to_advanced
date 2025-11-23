@@ -11,6 +11,12 @@ app.use("/authors", authorRoutes);
 app.use("/book", bookRoutes);
 app.get("/", (_, res) => res.send("hello world"));
 
+app.use((err, req, res, next) => {
+    console.log(err);
+    
+  res.status(err.statusCode || 500).send(err.message);
+});
+
 const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, (err) => {
